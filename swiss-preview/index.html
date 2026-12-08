@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLAGSHIP SYSTEMS | Swiss Print Edition</title>
+  <meta name="description" content="Creative engineering and 3D digital flagships presented in Swiss Paper Light Mode (#F3EFE6, #111317, #0F5132).">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111317'/><rect x='8' y='8' width='84' height='84' rx='12' fill='%23F3EFE6' stroke='%230F5132' stroke-width='6'/><text x='50' y='63' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='36' fill='%23111317'>FS</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F3EFE6',
+            ink: '#111317',
+            mutedink: '#4B515E',
+            emerald: '#0F5132',
+            emeraldhover: '#0B3D25',
+            darkwin: '#0A0E17',
+          },
+          fontFamily: {
+            syne: ['Syne', 'sans-serif'],
+            serifit: ['"Instrument Serif"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    body {
+      background-color: #F3EFE6;
+      color: #111317;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(to right, rgba(17, 19, 23, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 19, 23, 0.045) 1px, transparent 1px);
+      background-size: 54px 54px;
+    }
+
+    .hard-card {
+      background: #FFFFFF;
+      border: 1.5px solid #111317;
+      box-shadow: 8px 8px 0px #111317;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hard-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 11px 11px 0px #111317;
+    }
+
+    .dark-window {
+      background: #0A0E17;
+      border: 1.5px solid #111317;
+      box-shadow: 10px 10px 0px #111317;
+    }
+
+    .btn-emerald {
+      background: #0F5132;
+      color: #F3EFE6;
+      border: 1.5px solid #111317;
+      box-shadow: 5px 5px 0px #111317;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .btn-emerald:hover {
+      background: #0B3D25;
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px #111317;
+    }
+
+    .btn-paper {
+      background: #FFFFFF;
+      color: #111317;
+      border: 1.5px solid #111317;
+      box-shadow: 4px 4px 0px #111317;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-paper:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #111317;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald selection:text-paper">
+
+  <!-- TOP MASTHEAD NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b-[1.5px] border-ink">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 py-4 flex items-center justify-between">
+      <a href="../" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-md bg-ink text-paper flex items-center justify-center font-mono font-bold text-sm">
+          FS
+        </div>
+        <div>
+          <div class="font-syne font-extrabold text-base tracking-tight text-ink">FLAGSHIP SYSTEMS</div>
+          <div class="font-mono text-[10px] text-emerald font-semibold tracking-wider">SWISS PRINT EDITION // PREVIEW</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 font-mono text-xs font-semibold text-ink">
+        <a href="#showroom" class="hover:text-emerald transition-colors">01. SHOWROOM</a>
+        <a href="#architecture" class="hover:text-emerald transition-colors">02. N8N PIPELINE</a>
+        <a href="#sprint" class="hover:text-emerald transition-colors">03. 72H SPRINT</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-block font-mono text-[11px] px-3 py-1.5 rounded border border-ink/30 bg-white font-semibold">
+          FPS: <span id="fpsReadout" class="text-emerald">60</span>
+        </span>
+        <a href="#sprint" class="btn-emerald px-5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider">
+          Book Sprint &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="py-16 sm:py-24 px-6 sm:px-10 border-b-[1.5px] border-ink">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+      <!-- Left Editorial Narrative -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-emerald text-paper font-mono text-xs font-bold tracking-wider mb-6">
+          <span>FIELD NOTES // DIGITAL FLAGSHIPS</span>
+        </div>
+
+        <h1 class="font-syne font-extrabold text-5xl sm:text-6xl xl:text-7xl tracking-[-0.03em] leading-[0.94] text-ink mb-6">
+          SILENCE THE NOISE.<br>
+          <span class="font-serifit italic font-normal text-6xl sm:text-7xl xl:text-8xl text-emerald">Build what converts.</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-mutedink max-w-xl leading-relaxed mb-10 font-normal">
+          High-trust digital flagships and interactive 3D product rooms—engineered with Swiss editorial clarity, hard-edged contrast, and zero generic AI bloat.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 mb-12">
+          <a href="#showroom" class="btn-emerald px-7 py-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+            <span>Inspect Showroom</span>
+            <span>&darr;</span>
+          </a>
+          <a href="../chrono-studio/" target="_blank" class="btn-paper px-6 py-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+            <span>Open Aura Chrono 3D</span>
+            <span>&nearr;</span>
+          </a>
+        </div>
+
+        <!-- 3-Column Ledger Metrics -->
+        <div class="grid grid-cols-3 gap-6 border-t-[1.5px] border-ink pt-6 max-w-lg font-mono">
+          <div>
+            <div class="text-[11px] text-mutedink">SURFACE</div>
+            <div class="text-lg font-bold text-ink mt-1">#F3EFE6</div>
+            <div class="text-[10px] text-emerald font-semibold">Warm Grid Paper</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-mutedink">CONTRAST</div>
+            <div class="text-lg font-bold text-ink mt-1">DARK INSET</div>
+            <div class="text-[10px] text-emerald font-semibold">60 FPS WebGL</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-mutedink">TURNAROUND</div>
+            <div class="text-lg font-bold text-ink mt-1">72 HOURS</div>
+            <div class="text-[10px] text-emerald font-semibold">Rapid Sprint</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right "Dark-Inside-Light" 3D Viewport -->
+      <div class="lg:col-span-5">
+        <div class="dark-window rounded-2xl p-5 h-[480px] sm:h-[520px] flex flex-col justify-between relative">
+          <div class="flex items-center justify-between z-10 font-mono text-[11px] text-white/80">
+            <span class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>SPATIAL CORE // THREE.JS</span>
+            </span>
+            <span class="px-2.5 py-1 rounded bg-white/10 text-white">DRAG TO ORBIT</span>
+          </div>
+
+          <div id="hero3dStage" class="absolute inset-0 cursor-grab active:cursor-grabbing"></div>
+
+          <div class="flex items-center justify-between z-10 font-mono text-[11px] text-white/60 border-t border-white/15 pt-3">
+            <span>DARK-IN-LIGHT CONTRAST</span>
+            <span class="text-white font-semibold">CALIBRE ACTIVE</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- THE SHOWROOM -->
+  <section id="showroom" class="py-24 px-6 sm:px-10 border-b-[1.5px] border-ink">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 border-b-[1.5px] border-ink pb-8">
+        <div>
+          <div class="font-mono text-xs font-bold text-emerald tracking-widest mb-2">01 // CURATED ARCHIVE</div>
+          <h2 class="font-syne font-extrabold text-4xl sm:text-5xl tracking-tight text-ink">
+            THE <span class="font-serifit italic font-normal text-emerald text-5xl sm:text-6xl">Showroom.</span>
+          </h2>
+        </div>
+        <p class="text-mutedink max-w-md text-sm sm:text-base">
+          Production digital flagships combining dark interactive 3D stages with high-clarity editorial typography.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Card 1 -->
+        <div class="hard-card rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-5">
+              <span class="px-3 py-1 rounded bg-emerald text-paper font-bold">01 // 3D HOROLOGY</span>
+              <span class="text-emerald font-bold">LIVE PRODUCTION</span>
+            </div>
+            <div class="dark-window rounded-xl h-52 p-6 flex flex-col justify-between text-white mb-6" style="box-shadow:none;">
+              <div class="flex justify-between font-mono text-[11px] text-white/70">
+                <span>CALIBRE 01</span>
+                <span>28,800 VPH</span>
+              </div>
+              <div>
+                <div class="font-syne font-extrabold text-3xl">AURA CHRONO OS</div>
+                <div class="font-mono text-xs text-emerald-400 mt-1">Z-Axis Exploded View &bull; Tourbillon</div>
+              </div>
+            </div>
+            <h3 class="font-syne font-bold text-2xl mb-2">Aura Chrono OS</h3>
+            <p class="text-sm text-mutedink leading-relaxed mb-6">
+              Interactive luxury chronometer with Z-axis mechanical explosion, live Zurich clock sync, PBR material switching, and Web Audio escapement ticks.
+            </p>
+          </div>
+          <a href="../chrono-studio/" target="_blank" class="btn-emerald w-full py-3.5 rounded-xl font-mono text-xs font-bold uppercase text-center">
+            Launch Chrono OS &rarr;
+          </a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="hard-card rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-5">
+              <span class="px-3 py-1 rounded bg-ink text-paper font-bold">02 // ALPINE RESORT</span>
+              <span class="text-emerald font-bold">LIVE PRODUCTION</span>
+            </div>
+            <div class="dark-window rounded-xl h-52 p-6 flex flex-col justify-between text-white mb-6" style="box-shadow:none;">
+              <div class="flex justify-between font-mono text-[11px] text-white/70">
+                <span>3,200M ELEVATION</span>
+                <span>100% POWDER</span>
+              </div>
+              <div>
+                <div class="font-syne font-extrabold text-3xl">ALTAVAL ALPINE OS</div>
+                <div class="font-mono text-xs text-sky-300 mt-1">Snow Vortex &bull; Topography Mesh</div>
+              </div>
+            </div>
+            <h3 class="font-syne font-bold text-2xl mb-2">ALTAVAL Alpine OS</h3>
+            <p class="text-sm text-mutedink leading-relaxed mb-6">
+              Swiss alpine resort flagship featuring real-time WebGL snow particle vortex, 1600-poly interactive elevation mesh, and decoupled GSAP parallax.
+            </p>
+          </div>
+          <a href="../powder-studio/" target="_blank" class="btn-paper w-full py-3.5 rounded-xl font-mono text-xs font-bold uppercase text-center">
+            Launch ALTAVAL OS &rarr;
+          </a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="hard-card rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-5">
+              <span class="px-3 py-1 rounded bg-ink text-paper font-bold">03 // PHYSICAL 3D</span>
+              <span class="text-emerald font-bold">LIVE PRODUCTION</span>
+            </div>
+            <div class="dark-window rounded-xl h-52 p-6 flex flex-col justify-between text-white mb-6" style="box-shadow:none;">
+              <div class="flex justify-between font-mono text-[11px] text-white/70">
+                <span>GANTRY PULLEY</span>
+                <span>ZERO OVERLAP</span>
+              </div>
+              <div>
+                <div class="font-syne font-extrabold text-3xl">FLAGSHIP CRANE OS</div>
+                <div class="font-mono text-xs text-amber-300 mt-1">Spaced Containers &bull; Dual-Cable</div>
+              </div>
+            </div>
+            <h3 class="font-syne font-bold text-2xl mb-2">Flagship Crane OS</h3>
+            <p class="text-sm text-mutedink leading-relaxed mb-6">
+              Physical cargo container unboxing experience with overhead gantry kinematics and studio lighting.
+            </p>
+          </div>
+          <a href="../crane-studio/" target="_blank" class="btn-paper w-full py-3.5 rounded-xl font-mono text-xs font-bold uppercase text-center">
+            Launch Crane OS &rarr;
+          </a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="hard-card rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-5">
+              <span class="px-3 py-1 rounded bg-ink text-paper font-bold">04 // ARCHITECTURE</span>
+              <span class="text-emerald font-bold">LIVE PRODUCTION</span>
+            </div>
+            <div class="dark-window rounded-xl h-52 p-6 flex flex-col justify-between text-white mb-6" style="box-shadow:none;">
+              <div class="flex justify-between font-mono text-[11px] text-white/70">
+                <span>TURNKEY STUDIO</span>
+                <span>RESIDENTIAL</span>
+              </div>
+              <div>
+                <div class="font-syne font-extrabold text-3xl">STUDIO FORM &amp; SPACE</div>
+                <div class="font-mono text-xs text-stone-300 mt-1">Spatial Materiality &bull; Minimal</div>
+              </div>
+            </div>
+            <h3 class="font-syne font-bold text-2xl mb-2">Studio Form &amp; Space</h3>
+            <p class="text-sm text-mutedink leading-relaxed mb-6">
+              Minimalist architectural flagship featuring interactive materiality swatches and luxury residential case studies.
+            </p>
+          </div>
+          <a href="../interior/" target="_blank" class="btn-paper w-full py-3.5 rounded-xl font-mono text-xs font-bold uppercase text-center">
+            Launch Studio &rarr;
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- N8N ARCHITECTURE & SPRINT -->
+  <section id="architecture" class="py-24 px-6 sm:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+        <div class="hard-card rounded-2xl p-7">
+          <div class="font-mono text-3xl font-bold text-emerald mb-4">01</div>
+          <h3 class="font-syne font-bold text-xl mb-2">Spline &amp; Three.js</h3>
+          <p class="text-sm text-mutedink leading-relaxed">Dark interactive 3D objects framed cleanly inside Swiss print cards for maximum contrast.</p>
+        </div>
+        <div class="hard-card rounded-2xl p-7">
+          <div class="font-mono text-3xl font-bold text-emerald mb-4">02</div>
+          <h3 class="font-syne font-bold text-xl mb-2">n8n Orchestration</h3>
+          <p class="text-sm text-mutedink leading-relaxed">Automated client intake, bespoke copywriting, GitHub commit, and instant deployment.</p>
+        </div>
+        <div class="hard-card rounded-2xl p-7">
+          <div class="font-mono text-3xl font-bold text-emerald mb-4">03</div>
+          <h3 class="font-syne font-bold text-xl mb-2">Direct Dispatch</h3>
+          <p class="text-sm text-mutedink leading-relaxed">Automated headless screenshots and WhatsApp/Email preview delivery for high-ticket outreach.</p>
+        </div>
+      </div>
+
+      <div id="sprint" class="hard-card rounded-3xl p-10 sm:p-14 text-center max-w-4xl mx-auto">
+        <div class="inline-block px-3.5 py-1.5 rounded bg-emerald text-paper font-mono text-xs font-bold mb-6">
+          72-HOUR RAPID SPRINT
+        </div>
+        <h2 class="font-syne font-extrabold text-4xl sm:text-5xl mb-4">
+          READY FOR THE <span class="font-serifit italic font-normal text-emerald text-5xl sm:text-6xl">Swiss Print</span> UPGRADE?
+        </h2>
+        <p class="text-mutedink max-w-xl mx-auto mb-8 text-base">
+          If you approve this preview, we can promote this Swiss Paper Light Mode theme to your main Flagship Systems homepage.
+        </p>
+        <a href="https://wa.me/918796016600" target="_blank" rel="noopener noreferrer" class="btn-emerald inline-flex items-center gap-3 px-8 py-4 rounded-xl font-mono text-xs font-bold uppercase tracking-wider">
+          <span>Start WhatsApp Sprint</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t-[1.5px] border-ink py-8 px-6 sm:px-10 font-mono text-xs text-mutedink">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="font-bold text-ink">FLAGSHIP SYSTEMS // SWISS PAPER EDITION</span>
+      <span>#F3EFE6 PAPER &bull; #111317 INK &bull; #0F5132 EMERALD</span>
+      <a href="#showroom" class="text-emerald font-bold hover:underline">TOP &uarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    (function init3D() {
+      const container = document.getElementById('hero3dStage');
+      if (!container) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+      camera.position.set(0, 0, 7.2);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+      const keyL = new THREE.DirectionalLight(0x2DD4BF, 2.2);
+      keyL.position.set(5, 5, 5);
+      scene.add(keyL);
+      const fillL = new THREE.DirectionalLight(0xF3EFE6, 1.5);
+      fillL.position.set(-5, -4, 4);
+      scene.add(fillL);
+
+      const geo = new THREE.OctahedronGeometry(2.1, 0);
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: 0x0F5132,
+        metalness: 0.75,
+        roughness: 0.18,
+        clearcoat: 1.0,
+        transparent: true,
+        opacity: 0.92
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      scene.add(mesh);
+
+      const wireGeo = new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(2.6, 1));
+      const wireMat = new THREE.LineBasicMaterial({ color: 0xF3EFE6, transparent: true, opacity: 0.45 });
+      const cage = new THREE.LineSegments(wireGeo, wireMat);
+      scene.add(cage);
+
+      let dragging = false, prev = { x: 0, y: 0 }, tx = 0, ty = 0;
+      container.addEventListener('mousedown', e => { dragging = true; prev = { x: e.clientX, y: e.clientY }; });
+      window.addEventListener('mouseup', () => dragging = false);
+      window.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        ty += (e.clientX - prev.x) * 0.01;
+        tx += (e.clientY - prev.y) * 0.01;
+        prev = { x: e.clientX, y: e.clientY };
+      });
+
+      let frames = 0, lastT = performance.now();
+      function loop(now) {
+        requestAnimationFrame(loop);
+        if (!dragging) {
+          mesh.rotation.y += 0.007;
+          mesh.rotation.x += 0.003;
+          cage.rotation.y -= 0.004;
+        }
+        mesh.rotation.y += (ty - mesh.rotation.y) * 0.05;
+        mesh.rotation.x += (tx - mesh.rotation.x) * 0.05;
+
+        frames++;
+        if (now - lastT >= 1000) {
+          const el = document.getElementById('fpsReadout');
+          if (el) el.textContent = Math.round((frames * 1000) / (now - lastT));
+          frames = 0;
+          lastT = now;
+        }
+        renderer.render(scene, camera);
+      }
+      loop(performance.now());
+    })();
+  </script>
+</body>
+</html>
